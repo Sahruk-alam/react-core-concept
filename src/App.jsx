@@ -1,7 +1,19 @@
 import Counter from './Counter'
 import './App.css'
 import Batters from './Batters'
+import Users from './Users'
+import { Suspense } from 'react'
+import Friends from './Friends' 
+
+const userFetch =fetch("https://jsonplaceholder.typicode.com/users/")
+.then(res=>res.json())
+
+const fetchFriend=async()=>{
+  const res =await fetch('https://jsonplaceholder.typicode.com/users/')
+  return res.json();
+}
 function App() {
+  const friendsPromise=fetchFriend();
  function handleClick(){
   alert("I am click !")
  }
@@ -14,6 +26,13 @@ function App() {
  }
   return (
     <>  
+    <Suspense fallback={<h2>Friend is comming soon....</h2>}>
+      <Friends friendsPromise={friendsPromise}></Friends>
+    </Suspense>
+  {/* <Suspense fallback={<h3>Loading...</h3> }>
+      <Users fetchUser={userFetch}></Users>
+  </Suspense> */}
+
     <Batters></Batters>
     
     <Counter></Counter>
@@ -31,4 +50,4 @@ function App() {
 }
 
 export default App
-//  http://localhost:5173/
+  // http://localhost:5173/
